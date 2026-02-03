@@ -14,19 +14,17 @@ except ImportError:
     from huggingface_hub import hf_hub_download
 
 REPO_ID = "Qwen/Qwen3-Reranker-8B"
-# 只拉取小文件，不拉取 .safetensors 等大文件
 FILES = [".gitattributes", "README.md", "config.json", "generation_config.json", "tokenizer_config.json"]
 local_dir = os.path.dirname(os.path.abspath(__file__))
 os.makedirs(os.path.join(local_dir, "images"), exist_ok=True)
 
 for fn in FILES:
     try:
-        path = hf_hub_download(repo_id=REPO_ID, filename=fn, local_dir=local_dir, local_dir_use_symlinks=False)
+        hf_hub_download(repo_id=REPO_ID, filename=fn, local_dir=local_dir)
         print("ok:", fn)
     except Exception as e:
         print("skip", fn, str(e))
 
-# 模型卡片图：使用 HF 社交缩略图或占位，大图可由浏览器截图补充
 try:
     import requests
 except ImportError:
